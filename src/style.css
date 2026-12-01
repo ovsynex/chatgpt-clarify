@@ -21,3 +21,5 @@ main[data-clarify-layout="true"]{margin-right:var(--clarify-panel-width, min(420
 #clarify-native-output [data-d-table-viewport] table{width:max-content;min-width:100%}
 /* Reset the corresponding padding from the original chat. */
 #clarify-native-output [data-d-table-viewport]{padding-inline:0!important}
+
+#clarify-native-output .clarify-interactive-notice{margin:8px 0;padding:8px 10px;border:1px solid currentColor;border-radius:8px;font-size:12px;line-height:1.4;opacity:.7}

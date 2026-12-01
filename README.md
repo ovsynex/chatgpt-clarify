@@ -10,6 +10,7 @@ This is an independent open-source project. It is not made by or affiliated with
 - Keep your reading position in the main conversation while the response is generated.
 - Reopen a clarification by clicking its highlighted quote.
 - See formatted text, code blocks and tables in the panel. Wide tables scroll independently.
+- Use supported interactive controls in responses, including in reopened clarifications.
 - Keep your saved panel width and clarification links on your computer.
 
 **How it works:** Clarify sends the quote and question as a message in your current ChatGPT conversation. The extension hides that question and answer from the main view and shows them in the side panel. They are **still part of the original conversation and its context**. If the extension is disabled or removed, those messages can appear in the main chat again.
@@ -36,7 +37,7 @@ Yes, on the same browser profile: select the highlighted quote to reopen its cla
 
 The extension is not currently in the Chrome Web Store. You can install it manually in Google Chrome. No terminal, programming tools, separate API key or new account are needed.
 
-1. Open the [latest release](https://github.com/ausian/chatgpt-clarify/releases/latest).
+1. Open the [latest release](https://github.com/ovsynex/chatgpt-clarify/releases/latest).
 2. Under **Assets**, click **`chatgpt-clarify.zip`** to download it. If you do not see the assets, click **Assets** to expand the list.
 3. Find the downloaded ZIP file, usually in your **Downloads** folder, and unzip it:
    - **Windows:** right-click the ZIP file, choose **Extract All**, then **Extract**.
@@ -65,7 +66,8 @@ Download the new release and unzip it. Replace the contents of your existing ext
 - **No Clarify button?** Reload the ChatGPT tab, open a saved conversation, and select text in an assistant answer. Check that the extension is enabled in `chrome://extensions`.
 - **Cannot send?** Wait for any current response to finish. If there is a draft in ChatGPT's main message box, send it or save it elsewhere first.
 - **Cannot reopen a quote?** Scroll until the original message is loaded. ChatGPT may unload parts of long conversations while you scroll.
-- **After an update, something stopped working?** Reload both the extension and the ChatGPT page. ChatGPT's website changes over time; an extension update may be needed. Please report reproducible problems in [Issues](https://github.com/ausian/chatgpt-clarify/issues).
+- **An interactive control does not respond?** Wait for the original answer to load. Reopening an older clarification can take time; some embedded apps and controls are not supported.
+- **After an update, something stopped working?** Reload both the extension and the ChatGPT page. ChatGPT's website changes over time; an extension update may be needed. Please report reproducible problems in [Issues](https://github.com/ovsynex/chatgpt-clarify/issues).
 
 ## Privacy and limitations
 
@@ -73,7 +75,7 @@ Download the new release and unzip it. Replace the contents of your existing ext
 - The extension has access to content on `chatgpt.com` and uses Chrome's `storage` permission to store quotes, clarification links, panel width, and local copies of answers. These are stored on your device, are not synced by the extension, and can be removed with the extension's data. Removing the extension may permanently remove its local links and cached answers; ChatGPT messages remain in your account.
 - The extension does not include analytics or send data to a third-party service. Your questions and quotes are sent to ChatGPT as part of your conversation, just like ordinary messages.
 - This project relies on ChatGPT's changing page structure and may stop working after site updates. It is not a separate conversation or an independent branch.
-- Answer formatting is mirrored from ChatGPT. Interactive widgets and embedded apps may not behave exactly like the originals. If an old message is no longer loaded and only a plain-text copy was saved, its formatting may be unavailable until the original loads again.
+- Answer formatting is mirrored from ChatGPT. Supported buttons, tabs, checkboxes and radio controls forward clicks to the original response. If an old response has been unloaded, the extension can load the same conversation in a hidden background frame to find it without scrolling your main chat. This uses your existing ChatGPT session and may increase memory use. If the original cannot be loaded, the saved answer remains readable but its controls may be unavailable. Embedded apps and iframe controls are not guaranteed to work. Older answers saved only as plain text may lack formatting until the original loads.
 - The interface is in English. ChatGPT's English and Russian interfaces have been accounted for in the current page controls; other interface languages have not been verified.
 
 ## For developers
@@ -83,7 +85,9 @@ This is an unpacked Manifest V3 extension with no build step or runtime dependen
 ```sh
 node --check src/content.js
 node --check src/scroll-guard.js
-node --test tests/scroll-guard.test.cjs
+node --check src/interactive.js
+node --check src/live-source.js
+node --test tests/*.test.cjs
 ```
 
 ## License
