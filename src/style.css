@@ -1,0 +1,23 @@
+[data-clarify-hidden="true"]{display:none!important}::highlight(clarify){background-color:rgba(125,155,210,.16);text-decoration:underline;text-decoration-color:rgba(125,155,210,.7);text-underline-offset:3px;cursor:pointer}
+main[data-clarify-layout="true"]{margin-right:var(--clarify-panel-width, min(420px, 42vw))!important;min-width:0!important}
+#clarify-native-output{position:fixed;z-index:2147483647;overflow:auto;overscroll-behavior:contain;padding:16px;box-sizing:border-box;color:inherit;background:transparent;font:inherit;overflow-wrap:anywhere}
+#clarify-native-output .clarify-question{margin:14px 0 8px auto;background:var(--surface-secondary, #8882);padding:10px 12px;border-radius:18px;max-width:90%;width:fit-content;white-space:pre-wrap}
+#clarify-native-output .clarify-answer{margin:10px 0 20px;line-height:1.55}
+@media(max-width:700px){main[data-clarify-layout="true"]{margin-right:0!important}}
+
+#clarify-native-output .clarify-quote{margin:0 0 18px;padding:8px 12px;border-left:2px solid currentColor;opacity:.7;white-space:pre-wrap;overflow-wrap:anywhere}
+
+[data-clarify-pending="true"]{visibility:hidden!important;pointer-events:none!important}
+
+/* Keep wide tables independently scrollable inside the panel. */
+#clarify-native-output{overflow-x:hidden}
+#clarify-native-output section,#clarify-native-output .clarify-answer,#clarify-native-output [data-dil-response]{min-width:0;max-width:100%}
+#clarify-native-output [data-d-component="table"]{min-width:0;max-width:100%}
+#clarify-native-output [data-d-table-viewport],#clarify-native-output .clarify-table-scroll{display:block;min-width:0;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}
+#clarify-native-output .clarify-table-scroll table{width:max-content;min-width:100%}
+/* Reset the negative margins used in the main conversation. */
+#clarify-native-output [data-d-component="table"]{width:100%;margin-inline:0!important;box-sizing:border-box}
+#clarify-native-output [data-d-table-viewport]{flex:1 1 auto;width:100%}
+#clarify-native-output [data-d-table-viewport] table{width:max-content;min-width:100%}
+/* Reset the corresponding padding from the original chat. */
+#clarify-native-output [data-d-table-viewport]{padding-inline:0!important}
