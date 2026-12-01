@@ -1,4 +1,4 @@
-# ChatGPT Clarify
+# ChatGPT Clarify — follow-up questions in a side panel
 
 **Ask a follow-up question about a specific part of a ChatGPT answer without losing your place.** ChatGPT Clarify is a free Chrome extension that adds a small side chat to [chatgpt.com](https://chatgpt.com/). Select a passage, click **Clarify**, and keep reading while ChatGPT responds beside the conversation.
 
@@ -13,6 +13,24 @@ This is an independent open-source project. It is not made by or affiliated with
 - Keep your saved panel width and clarification links on your computer.
 
 **How it works:** Clarify sends the quote and question as a message in your current ChatGPT conversation. The extension hides that question and answer from the main view and shows them in the side panel. They are **still part of the original conversation and its context**. If the extension is disabled or removed, those messages can appear in the main chat again.
+
+## Frequently asked questions
+
+### How can I ask a follow-up question about part of a ChatGPT answer without losing my place?
+
+Select the text in a ChatGPT answer, click **Clarify**, and ask your question in the side panel. The extension is designed to keep the main conversation at your reading position while ChatGPT responds.
+
+### Is this a separate chat or an independent branch?
+
+No. The follow-up question and answer are sent to the same ChatGPT conversation and are hidden from the main view by the extension. They remain in the conversation history and context. This is a side-panel view, not ChatGPT's native **Branch in new chat** feature.
+
+### Does it need an API key or another ChatGPT subscription?
+
+No separate API key or additional subscription is required by the extension. It uses your signed-in ChatGPT session and whatever models and usage limits your account already has.
+
+### Can I reopen a follow-up question later?
+
+Yes, on the same browser profile: select the highlighted quote to reopen its clarification. The links and cached answers are stored locally, so they do not automatically appear on another device or browser profile.
 
 ## Installation — no coding required
 
